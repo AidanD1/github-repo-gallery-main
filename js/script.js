@@ -1,5 +1,6 @@
 const overview = document.querySelector(".overview");
 const username = "AidanD1";
+const repoList = document.querySelector(".repo-list");
 
 const getProfileInfo = async function(){
     const profileInfo = await fetch(`https://api.github.com/users/${username}`);
@@ -25,4 +26,22 @@ const showProfileInfo = function (data) {
     </div>
     `;
     overview.append(div);
+    gitRepos();
 };
+
+const myRepos = async function () {
+    const fetchRepos = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`);
+    const repoData = await fetchRepos.json();
+    displayRepos(repoData);
+};
+
+myRepos();
+
+const displayRepos = function (repos) {
+    for (const repo of repos) {
+      const repoEntry = document.createElement("li");
+      repoEntry.classList.add("repo");
+      repoEntry.innerHTML = `<h2>${repo.name}</h2>`;
+      repoList.append(repoEntry);
+    }
+};  
